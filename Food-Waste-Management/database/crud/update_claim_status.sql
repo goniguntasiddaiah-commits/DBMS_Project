@@ -1,0 +1,19 @@
+
+SET VERIFY OFF
+
+ACCEPT c_id NUMBER PROMPT 'Claim ID: '
+ACCEPT new_status CHAR PROMPT 'New status (Pending/Approved): '
+
+UPDATE CLAIMS
+SET STATUS = CASE
+    WHEN UPPER('&new_status') = 'PENDING' THEN 'Pending'
+    WHEN UPPER('&new_status') = 'APPROVED' THEN 'Approved'
+END
+WHERE CLAIM_ID = &c_id
+  AND UPPER('&new_status') IN ('PENDING', 'APPROVED');
+
+COMMIT;
+
+SELECT CLAIM_ID, FOOD_ID, RECEIVER_ID, STATUS
+FROM CLAIMS
+WHERE CLAIM_ID = &c_id;
